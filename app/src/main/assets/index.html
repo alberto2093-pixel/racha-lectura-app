@@ -88,7 +88,7 @@ input,select{width:100%;min-height:48px;border:1px solid var(--line);border-radi
     <div class="card">
       <div class="row between"><h2 id="dlabel"></h2><span class="tag" id="dtotal"></span></div>
       <div class="slots" id="slots"></div>
-      <div class="gap"><button class="btn alt" id="pdfday">Exportar este día a PDF</button></div>
+      <div class="gap"><button class="btn" id="shareday">Compartir día por WhatsApp</button><button class="btn alt" id="pdfday">Exportar este día a PDF</button></div>
     </div>
   </section>
 
@@ -366,6 +366,46 @@ $('pdfall').onclick = () => {
   const list=[...db.res].sort((x,y)=> x.date<y.date?-1:x.date>y.date?1:x.hour-y.hour);
   const period = list.length ? longDate(parse(list[0].date))+' al '+longDate(parse(list[list.length-1].date)) : 'Sin reservas';
   exportPdf('Todas las reservas', pdfDoc('Todas las reservas', period, list));
+};
+
+
+// ---------- imagen del día para WhatsApp ----------
+function dayImage(d){
+  const k = ymd(d), list = db.res.filter(r=>r.date===k);
+  const hours = new Set(); for(let h=db.cfg.open; h<db.cfg.close; h++) hours.add(h); list.forEach(r=>hours.add(r.hour));
+  const hs = [...hours].sort((a,b)=>a-b);
+  const W=1080, P=56, HEAD=250, ROW=96, FOOT=110, H=HEAD+hs.length*ROW+FOOT;
+  const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const F='system-ui, Roboto, sans-serif';
+  x.fillStyle='#f2f6f3'; x.fillRect(0,0,W,H);
+  x.fillStyle='#0f6b3e'; x.fillRect(0,0,W,HEAD-30);
+  x.fillStyle='#fff'; x.font='700 54px '+F; x.textBaseline='alphabetic';
+  x.fillText(fit(x, db.cfg.name||'Reservas Cancha', W-2*P), P, 100);
+  const ld = longDate(d); x.font='500 40px '+F; x.globalAlpha=.92; x.fillText(ld[0].toUpperCase()+ld.slice(1), P, 160); x.globalAlpha=1;
+  let y = HEAD;
+  hs.forEach((h,i)=>{
+    const r = list.find(z=>z.hour===h), top=y+i*ROW+8, hh=ROW-16;
+    x.fillStyle = r ? '#0f6b3e' : '#ffffff';
+    rr(x, P, top, W-2*P, hh, 18); x.fill();
+    if(!r){ x.strokeStyle='#d8e2dc'; x.lineWidth=2; x.stroke(); }
+    x.textBaseline='middle';
+    x.fillStyle = r ? '#fff' : '#13201a'; x.font='700 34px '+F;
+    x.fillText(hr(h)+' – '+hr(h+1), P+28, top+hh/2);
+    x.font = r ? '600 34px '+F : '500 34px '+F; x.fillStyle = r ? '#fff' : '#5d6b63';
+    x.textAlign='right'; x.fillText(r ? fit(x, r.name, W-2*P-430) : 'Libre', W-P-28, top+hh/2); x.textAlign='left';
+  });
+  x.textBaseline='alphabetic'; x.fillStyle='#5d6b63'; x.font='500 30px '+F;
+  const libres = hs.length - list.length;
+  x.fillText(list.length+' hora'+(list.length===1?'':'s')+' reservada'+(list.length===1?'':'s')+' · '+libres+' libre'+(libres===1?'':'s'), P, H-46);
+  return c;
+}
+function rr(x,a,b,w,h,r){ x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); }
+function fit(x,t,max){ if(x.measureText(t).width<=max) return t; while(t.length>1 && x.measureText(t+'…').width>max) t=t.slice(0,-1); return t+'…'; }
+$('shareday').onclick = () => {
+  const c = dayImage(sel), name = 'Reservas_'+ymd(sel);
+  const b64 = c.toDataURL('image/png').split(',')[1];
+  if(window.Android && Android.shareImage){ Android.shareImage(b64, name); return; }
+  const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download=name+'.png'; a.click();
 };
 
 // ---------- ajustes ----------

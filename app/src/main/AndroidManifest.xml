@@ -14,5 +14,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="com.alberto.cancha.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>

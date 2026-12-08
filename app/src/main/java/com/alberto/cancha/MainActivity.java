@@ -1,6 +1,14 @@
 package com.alberto.cancha;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.Intent;
+import android.net.Uri;
+import android.util.Base64;
+import android.widget.Toast;
+import java.io.File;
+import java.io.FileOutputStream;
 import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -52,6 +60,44 @@ public class MainActivity extends Activity {
                         }
                     });
                     printView.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null);
+                }
+            });
+        }
+
+        /** Called from JS: Android.shareImage(base64Png, fileName) sends the picture to WhatsApp. */
+        @JavascriptInterface
+        public void shareImage(final String b64, final String name) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        File dir = new File(getCacheDir(), "share");
+                        dir.mkdirs();
+                        File[] old = dir.listFiles();
+                        if (old != null) for (File o : old) o.delete();
+                        String safe = name.replaceAll("[^A-Za-z0-9_-]", "_") + ".png";
+                        File f = new File(dir, safe);
+                        try (FileOutputStream out = new FileOutputStream(f)) {
+                            out.write(Base64.decode(b64, Base64.DEFAULT));
+                        }
+                        Uri uri = Uri.parse("content://" + ShareProvider.AUTH + "/" + safe);
+                        Intent send = new Intent(Intent.ACTION_SEND);
+                        send.setType("image/png");
+                        send.putExtra(Intent.EXTRA_STREAM, uri);
+                        send.setClipData(ClipData.newRawUri("", uri));
+                        send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        for (String pkg : new String[]{"com.whatsapp", "com.whatsapp.w4b"}) {
+                            try {
+                                send.setPackage(pkg);
+                                startActivity(send);
+                                return;
+                            } catch (ActivityNotFoundException ignored) { }
+                        }
+                        send.setPackage(null);
+                        startActivity(Intent.createChooser(send, "Enviar día"));
+                    } catch (Exception e) {
+                        Toast.makeText(MainActivity.this, "No se pudo compartir: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    }
                 }
             });
         }
