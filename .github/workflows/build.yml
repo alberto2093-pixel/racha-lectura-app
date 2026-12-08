@@ -3,6 +3,8 @@ on:
   push:
     branches: ['**']
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,3 +37,14 @@ jobs:
         with:
           name: RachaLectura
           path: app/build/outputs/apk/release/*.apk
+      - name: Save APK to the builds branch
+        run: |
+          mkdir -p /tmp/out && cp app/build/outputs/apk/release/*.apk /tmp/out/RachaLectura.apk
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan builds
+          git rm -rf -q .
+          cp /tmp/out/RachaLectura.apk .
+          git add RachaLectura.apk
+          git commit -q -m "APK ${GITHUB_SHA::7}"
+          git push -f origin builds
