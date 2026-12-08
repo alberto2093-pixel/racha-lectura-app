@@ -1,13 +1,13 @@
 plugins { id 'com.android.application' }
 android {
-    namespace 'com.alberto.rutalectura'
+    namespace 'com.alberto.cancha'
     compileSdk 34
     defaultConfig {
-        applicationId 'com.alberto.rutalectura'
+        applicationId 'com.alberto.cancha'
         minSdk 24
         targetSdk 34
-        versionCode 3
-        versionName '3.0'
+        versionCode 1
+        versionName '1.0'
     }
     signingConfigs {
         release {

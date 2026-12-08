@@ -3,147 +3,397 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mi racha de lectura</title>
+<title>Reservas Cancha</title>
 <style>
-:root{--blue:#2333d6;--deep:#17229e;--coral:#ff6b4a;--gold:#ffc83d;--bg:#f4f5ff;--ink:#14162b;--soft:#5b5f7d;--line:#dcdff5;--card:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1024;--ink:#eceefe;--soft:#a7abcf;--line:#2a2f5c;--card:#161a3a}}
+:root{--g:#0f6b3e;--g2:#14894f;--lime:#c6f432;--bg:#f2f6f3;--ink:#13201a;--soft:#5d6b63;--line:#d8e2dc;--card:#fff;--red:#d64545}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1511;--ink:#e8f1ec;--soft:#9db0a5;--line:#24352c;--card:#14211a}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Roboto,sans-serif}
-.top{background:var(--blue);color:#fff;padding:22px 18px 26px;text-align:center;border-radius:0 0 28px 28px}
-.top h1{margin:0 0 4px;font:600 17px system-ui;opacity:.85}
-.streak{font:800 clamp(72px,24vw,120px)/1 Georgia,serif;letter-spacing:-.03em}
-.streak small{display:block;letter-spacing:0;font:500 16px system-ui;opacity:.9;margin-top:4px}
-.stats{display:flex;justify-content:center;gap:28px;margin-top:14px;font-size:14px;opacity:.95}
-.stats b{display:block;font-size:22px}
-.wrap{padding:0 16px 32px;max-width:560px;margin:0 auto}
-#read{display:block;width:100%;margin:-24px 0 0;min-height:68px;border:0;border-radius:20px;background:var(--coral);color:#fff;font:700 21px system-ui;box-shadow:0 6px 0 #c8452a;cursor:pointer;position:relative}
-#read:active{transform:translateY(4px);box-shadow:0 2px 0 #c8452a}
-#read.done{background:#2fa66b;box-shadow:0 6px 0 #1f7a4c}
-.msg{text-align:center;color:var(--soft);font-size:15px;margin:14px 0 4px;min-height:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
-.card h2{margin:0 0 12px;font:700 18px system-ui;display:flex;justify-content:space-between;align-items:center}
-.nav{display:flex;gap:6px}
-.nav button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
-.dow,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
-.dow{font-size:12px;color:var(--soft);margin-bottom:6px}
-.cal button{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px system-ui;cursor:pointer;padding:0}
-.cal button.on{background:var(--coral);border-color:var(--coral);color:#fff}
-.cal button.today{outline:2px solid var(--blue);outline-offset:2px}
-.cal button.fut{opacity:.3;pointer-events:none}
-.cal span{aspect-ratio:1}
-.hint{font-size:13px;color:var(--soft);margin:10px 0 0}
-.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 4px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--gold));border-radius:6px;transition:width .5s}
-.medals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.m{text-align:center;font-size:12px;color:var(--soft)}
-.m .c{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--soft);font:800 20px Georgia,serif;margin-bottom:4px;border:3px dashed transparent}
-.m.got{color:var(--ink)}
-.m.got .c{background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 55%,#e0a100);color:#6b4b00;border:3px solid #fff}
-.m .c svg{width:46%;height:46%}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
-#pop{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,12,40,.6);z-index:10;padding:24px}
-#pop.show{display:grid}
-#pop>div{background:var(--card);color:var(--ink);border-radius:24px;padding:28px 22px;text-align:center;max-width:340px;width:100%}
-#pop .big{width:120px;height:120px;margin:0 auto 12px}
-#pop h3{margin:0 0 6px;font:800 24px Georgia,serif}
-#pop p{margin:0 0 18px;color:var(--soft)}
-#pop button{min-height:48px;width:100%;border:0;border-radius:14px;background:var(--blue);color:#fff;font:700 17px system-ui}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,Roboto,sans-serif}
+body{padding-bottom:76px}
+header{background:var(--g);color:#fff;padding:16px 18px 18px}
+header h1{margin:0;font:700 20px system-ui}
+header p{margin:2px 0 0;opacity:.85;font-size:14px}
+.wrap{padding:12px 14px 24px;max-width:600px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+h2{margin:0;font:700 17px system-ui}
+.nav button,.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.dow,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.dow{font-size:12px;color:var(--soft);margin:12px 0 6px}
+.cal button{position:relative;aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px system-ui;cursor:pointer;padding:0}
+.cal button.today{border-color:var(--g2);border-width:2px}
+.cal button.sel{background:var(--g);border-color:var(--g);color:#fff}
+.cal button i{position:absolute;left:50%;bottom:auto;top:-6px;left:auto;right:-4px;transform:none;font:700 10px system-ui;font-style:normal;background:var(--lime);color:#13201a;border-radius:8px;padding:0 5px;line-height:14px}
+.cal .blank{visibility:hidden}
+.slots{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.slot{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:54px;cursor:pointer;background:transparent;color:var(--ink);text-align:left;font:inherit;width:100%}
+.slot .h{font:700 15px system-ui;width:92px;flex:none}
+.slot .h small{display:block;font:500 12px system-ui;opacity:.75}
+.slot .w{flex:1;color:var(--soft)}
+.slot.busy{background:var(--g);border-color:var(--g);color:#fff}
+.slot.busy .w{color:#fff}
+.slot.busy .w small{display:block;opacity:.8}
+.slot.past:not(.busy){opacity:.45}
+.tag{font:700 13px system-ui;flex:none}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 18px;font:700 16px system-ui;cursor:pointer;background:var(--g);color:#fff;width:100%}
+.btn.alt{background:transparent;color:var(--g2);border:2px solid var(--g2)}
+.btn.red{background:var(--red)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;border-radius:10px;min-height:42px;background:transparent;color:var(--ink);font:600 15px system-ui;cursor:pointer}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px #0002}
+.big{font:800 40px/1.1 system-ui;color:var(--g2);margin:6px 0 2px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.kpis div{border:1px solid var(--line);border-radius:12px;padding:10px}
+.kpis b{display:block;font-size:22px}
+.kpis span{font-size:13px;color:var(--soft)}
+.bars{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.bar{display:grid;grid-template-columns:70px 1fr 80px;gap:8px;align-items:center;font-size:13px}
+.bar .t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--g2)}
+.bar .v{text-align:right;font-weight:700}
+.list{display:flex;flex-direction:column}
+.list .it{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list .it:last-child{border:0}
+.muted{color:var(--soft);font-size:14px}
+label{display:block;font:600 14px system-ui;margin:12px 0 5px}
+input,select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:16px system-ui;background:var(--bg);color:var(--ink)}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:transparent;color:var(--soft);min-height:64px;font:600 13px system-ui;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabs button b{font-size:22px;line-height:1}
+.tabs button.on{color:var(--g2)}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.modal.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:600px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h3{margin:0 0 4px;font:700 19px system-ui}
+.err{color:var(--red);font-weight:600;font-size:14px;min-height:20px;margin-top:8px}
+.gap{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#13201a;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:10}
+.toast.show{opacity:1}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header class="top">
-  <h1>Mi racha de lectura</h1>
-  <div class="streak"><span id="streak">0</span><small id="streakLbl">días seguidos</small></div>
-  <div class="stats"><div><b id="best">0</b>mejor racha</div><div><b id="total">0</b>días leídos</div></div>
-</header>
+<header><h1 id="title">Reservas Cancha</h1><p id="sub">L500 por hora</p></header>
+
 <main class="wrap">
-  <button id="read" type="button">📖 Hoy leí</button>
-  <p class="msg" id="msg"></p>
-
-  <section class="card">
-    <h2>Próxima medalla <span id="nextLbl" style="font-size:14px;color:var(--soft);font-weight:600"></span></h2>
-    <div class="bar"><i id="nextBar" style="width:0"></i></div>
-    <p class="hint" id="nextHint"></p>
+  <!-- CALENDARIO -->
+  <section id="v-cal">
+    <div class="card">
+      <div class="row between"><h2 id="mlabel"></h2>
+        <div class="row nav"><button id="mprev" aria-label="Mes anterior">‹</button><button id="mnext" aria-label="Mes siguiente">›</button></div></div>
+      <div class="dow"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <div class="cal" id="cal"></div>
+    </div>
+    <div class="card">
+      <div class="row between"><h2 id="dlabel"></h2><span class="tag" id="dtotal"></span></div>
+      <div class="slots" id="slots"></div>
+      <div class="gap"><button class="btn alt" id="pdfday">Exportar este día a PDF</button></div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2><span id="month"></span><span class="nav"><button id="prev" type="button" aria-label="Mes anterior">‹</button><button id="next" type="button" aria-label="Mes siguiente">›</button></span></h2>
-    <div class="dow"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-    <div class="cal" id="cal"></div>
-    <p class="hint">¿Se te olvidó marcar un día? Tócalo en el calendario para marcarlo o desmarcarlo.</p>
+  <!-- REPORTE -->
+  <section id="v-rep" hidden>
+    <div class="card">
+      <div class="seg" id="seg"><button data-p="d" class="on">Día</button><button data-p="w">Semana</button><button data-p="m">Mes</button></div>
+      <div class="row between" style="margin-top:12px"><button class="ib" id="rprev">‹</button><h2 id="rlabel" style="text-align:center;flex:1"></h2><button class="ib" id="rnext">›</button></div>
+    </div>
+    <div class="card">
+      <span class="muted">Ingresos del período</span>
+      <div class="big" id="rtotal"></div>
+      <div class="kpis">
+        <div><b id="rhours"></b><span>horas reservadas</span></div>
+        <div><b id="rclients"></b><span>clientes distintos</span></div>
+      </div>
+    </div>
+    <div class="card" id="rbreak"><h2 id="rbtitle">Por día</h2><div class="bars" id="rbars"></div></div>
+    <div class="card"><h2>Reservas</h2><div class="list" id="rlist"></div></div>
+    <button class="btn" id="pdfrep">Exportar reporte a PDF</button>
   </section>
 
-  <section class="card">
-    <h2>Mis medallas</h2>
-    <div class="medals" id="medals"></div>
+  <!-- AJUSTES -->
+  <section id="v-set" hidden>
+    <div class="card">
+      <h2>Ajustes</h2>
+      <label for="s-name">Nombre de la cancha</label><input id="s-name" maxlength="60">
+      <label for="s-price">Precio por hora (L)</label><input id="s-price" type="number" inputmode="numeric" min="0" step="10">
+      <label for="s-open">Abre a las</label><select id="s-open"></select>
+      <label for="s-close">Cierra a las</label><select id="s-close"></select>
+      <div class="err" id="s-err"></div>
+      <button class="btn" id="s-save">Guardar ajustes</button>
+      <p class="muted">Cambiar el precio solo afecta las reservas nuevas. Las que ya hiciste guardan su precio.</p>
+    </div>
+    <div class="card">
+      <h2>Todas las reservas</h2>
+      <p class="muted" id="s-count"></p>
+      <button class="btn alt" id="pdfall">Exportar todas a PDF</button>
+    </div>
   </section>
 </main>
-<canvas id="fx"></canvas>
-<div id="pop" role="dialog" aria-modal="true"><div><div class="big" id="popIcon"></div><h3 id="popT"></h3><p id="popP"></p><button id="popOk" type="button">¡Seguir leyendo!</button></div></div>
+
+<nav class="tabs">
+  <button data-v="cal" class="on"><b>📅</b>Calendario</button>
+  <button data-v="rep"><b>💰</b>Reporte</button>
+  <button data-v="set"><b>⚙️</b>Ajustes</button>
+</nav>
+
+<!-- Nueva reserva -->
+<div class="modal" id="m-new"><div class="sheet">
+  <h3>Nueva reserva</h3><div class="muted" id="n-when"></div>
+  <label for="n-name">¿Quién reserva?</label><input id="n-name" maxlength="60" autocomplete="off" placeholder="Nombre">
+  <label for="n-tel">Teléfono (opcional)</label><input id="n-tel" type="tel" inputmode="tel" maxlength="20">
+  <label for="n-hrs">Horas seguidas</label><select id="n-hrs"></select>
+  <label for="n-price">Precio por hora (L)</label><input id="n-price" type="number" inputmode="numeric" min="0" step="10">
+  <div class="err" id="n-err"></div>
+  <div class="gap"><button class="btn" id="n-ok">Guardar reserva</button><button class="btn alt" data-close>Cancelar</button></div>
+</div></div>
+
+<!-- Ver reserva -->
+<div class="modal" id="m-see"><div class="sheet">
+  <h3 id="e-name"></h3><div class="muted" id="e-info"></div>
+  <div class="gap"><button class="btn red" id="e-del">Eliminar esta reserva</button><button class="btn alt" data-close>Cerrar</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-{
-const KEY='racha-lectura-v1';
-const M=[[1,'Primer paso','Empezaste. Lo más difícil ya está hecho.'],[3,'3 días','Tres días seguidos. Ya hay ritmo.'],[7,'Una semana','Siete días seguidos leyendo.'],[14,'Dos semanas','El hábito empieza a echar raíces.'],[21,'21 días','Tres semanas sin parar.'],[30,'Un mes','Un mes entero leyendo cada día.'],[50,'50 días','Cincuenta días seguidos. Impresionante.'],[66,'Hábito','66 días: la media en que un hábito se vuelve automático.'],[100,'100 días','Cien días seguidos. Eres lector diario.'],[180,'Medio año','Seis meses de lectura diaria.'],[365,'Un año','Un año entero. Leyenda.']];
-const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const CHEER=['¡Bien hecho! Un día más.','¡Sigue así!','Cada página cuenta.','Tu yo del futuro te lo agradece.','¡Racha en marcha!','Otro ladrillo del hábito.'];
-let st={days:[],seen:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.days))st={days:s.days,seen:Array.isArray(s.seen)?s.seen:[]}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const pad=n=>String(n).padStart(2,'0');
-const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
-const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
-let view=today();view.setDate(1);
-const has=k=>st.days.includes(k);
-const streakNow=()=>{let d=today();if(!has(key(d)))d=addD(d,-1);let n=0;while(has(key(d))){n++;d=addD(d,-1)}return n};
-const bestStreak=()=>{const s=[...st.days].sort();let best=0,cur=0,prev=null;for(const k of s){const d=new Date(k+'T12:00:00');cur=prev&&key(addD(prev,1))===k?cur+1:1;best=Math.max(best,cur);prev=d}return best};
-const star='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>';
-const book='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z"/></svg>';
-const icon=n=>n===1?book:n>=66?star:String(n);
+const KEY = 'cancha.v1';
+const $ = id => document.getElementById(id);
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 
-function render(){
-  const s=streakNow(),b=Math.max(bestStreak(),s),t=key(today()),done=has(t);
-  document.getElementById('streak').textContent=s;
-  document.getElementById('streakLbl').textContent=s===1?'día seguido':'días seguidos';
-  document.getElementById('best').textContent=b;
-  document.getElementById('total').textContent=st.days.length;
-  const btn=document.getElementById('read');
-  btn.textContent=done?'✓ Hoy ya leíste':'📖 Hoy leí';btn.classList.toggle('done',done);
-  const yest=has(key(addD(today(),-1)));
-  document.getElementById('msg').textContent=done?CHEER[st.days.length%CHEER.length]:(s>0?'Lee hoy para mantener tu racha de '+s+(s===1?' día.':' días.'):(st.days.length?'Hoy empieza una racha nueva. Basta con 1 página.':'Marca tu primer día de lectura.'));
-  const nx=M.find(m=>m[0]>b)||M[M.length-1],pv=[...M].reverse().find(m=>m[0]<=b);
-  const from=pv?pv[0]:0,pct=nx[0]>b?Math.round((s-from)/(nx[0]-from)*100):100;
-  document.getElementById('nextLbl').textContent=nx[1];
-  document.getElementById('nextBar').style.width=Math.max(0,Math.min(100,(s/nx[0])*100))+'%';
-  document.getElementById('nextHint').textContent=nx[0]>s?'Te faltan '+(nx[0]-s)+(nx[0]-s===1?' día':' días')+' seguidos para conseguirla.':'¡Conseguida!';
-  document.getElementById('medals').innerHTML=M.map(m=>`<div class="m ${b>=m[0]?'got':''}"><div class="c">${icon(m[0])}</div>${m[1]}</div>`).join('');
-  document.getElementById('month').textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();
-  const first=new Date(view.getFullYear(),view.getMonth(),1,12),lead=(first.getDay()+6)%7,dim=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
-  let h='';for(let i=0;i<lead;i++)h+='<span></span>';
-  for(let d=1;d<=dim;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d,12),k=key(dt);h+=`<button type="button" data-k="${k}" class="${has(k)?'on':''} ${k===t?'today':''} ${dt>today()?'fut':''}" aria-pressed="${has(k)}">${d}</button>`}
-  document.getElementById('cal').innerHTML=h;
+let db = load();
+function load(){
+  try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d && d.res) return d; }catch(e){}
+  return {cfg:{name:'Reservas Cancha', price:500, open:7, close:23}, res:[]};
 }
-function checkMedal(){
-  const b=Math.max(bestStreak(),streakNow());
-  const m=M.filter(x=>b>=x[0]&&!st.seen.includes(x[0])).pop();
-  M.forEach(x=>{if(b>=x[0]&&!st.seen.includes(x[0]))st.seen.push(x[0])});save();
-  if(m){document.getElementById('popIcon').innerHTML=`<div class="m got" style="font-size:0"><div class="c" style="font-size:40px">${icon(m[0])}</div></div>`;document.getElementById('popT').textContent='¡Medalla: '+m[1]+'!';document.getElementById('popP').textContent=m[2];document.getElementById('pop').classList.add('show');confetti(160)}
-}
-function toggle(k){if(has(k))st.days=st.days.filter(x=>x!==k);else{st.days.push(k);confetti(60)}save();render();checkMedal()}
-document.getElementById('read').addEventListener('click',()=>{const t=key(today());if(!has(t))toggle(t);else confetti(30)});
-document.getElementById('cal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)toggle(b.dataset.k)});
-document.getElementById('prev').addEventListener('click',()=>{view.setMonth(view.getMonth()-1);render()});
-document.getElementById('next').addEventListener('click',()=>{view.setMonth(view.getMonth()+1);render()});
-document.getElementById('popOk').addEventListener('click',()=>document.getElementById('pop').classList.remove('show'));
+function save(){ localStorage.setItem(KEY, JSON.stringify(db)); }
 
-const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function confetti(n){if(reduce)return;cv.width=innerWidth;cv.height=innerHeight;const cols=['#ff6b4a','#ffc83d','#2333d6','#2fa66b','#ffffff'];for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[i%cols.length],a:Math.random()*6,l:90+Math.random()*40});if(!raf)tick()}
-function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l-->0);for(const p of parts){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}raf=parts.length?requestAnimationFrame(tick):(cx.clearRect(0,0,cv.width,cv.height),0)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
-render();
+// ---------- helpers ----------
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
+const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const money = n => 'L ' + Number(n||0).toLocaleString('es-HN',{maximumFractionDigits:2});
+const hr = h => { const x = h%24, s = x<12?'AM':'PM', v = x%12||12; return v+':00 '+s; };
+const span = h => hr(h)+' – '+hr(h+1);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const longDate = d => DIAS[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()]+' '+d.getFullYear();
+const shortDate = d => d.getDate()+' '+MESES[d.getMonth()].slice(0,3);
+const mondayOf = d => addDays(d, -((d.getDay()+6)%7));
+function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('show'),2200); }
+function at(date, h){ return db.res.find(r => r.date===date && r.hour===h); }
+function between(a, b){ // a,b Date inclusive
+  const A=ymd(a), B=ymd(b);
+  return db.res.filter(r => r.date>=A && r.date<=B).sort((x,y)=> x.date<y.date?-1:x.date>y.date?1:x.hour-y.hour);
 }
+const sum = list => list.reduce((s,r)=>s+Number(r.price||0),0);
+
+// ---------- header ----------
+function header(){
+  $('title').textContent = db.cfg.name || 'Reservas Cancha';
+  $('sub').textContent = money(db.cfg.price)+' por hora · '+hr(db.cfg.open)+' a '+hr(db.cfg.close);
+}
+
+// ---------- calendario ----------
+let today = new Date(); today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+let sel = today, month = new Date(today.getFullYear(), today.getMonth(), 1);
+
+function renderCal(){
+  $('mlabel').textContent = MESES[month.getMonth()][0].toUpperCase()+MESES[month.getMonth()].slice(1)+' '+month.getFullYear();
+  const first = (month.getDay()+6)%7, days = new Date(month.getFullYear(), month.getMonth()+1, 0).getDate();
+  const counts = {};
+  db.res.forEach(r => counts[r.date]=(counts[r.date]||0)+1);
+  let h = '';
+  for(let i=0;i<first;i++) h += '<button class="blank" tabindex="-1"></button>';
+  for(let d=1; d<=days; d++){
+    const dt = new Date(month.getFullYear(), month.getMonth(), d), k = ymd(dt);
+    const c = [k===ymd(today)?'today':'', k===ymd(sel)?'sel':''].join(' ');
+    h += `<button class="${c}" data-d="${k}">${d}${counts[k]?'<i>'+counts[k]+'</i>':''}</button>`;
+  }
+  $('cal').innerHTML = h;
+  renderDay();
+}
+$('cal').onclick = e => { const b=e.target.closest('button[data-d]'); if(!b) return; sel=parse(b.dataset.d); renderCal(); };
+$('mprev').onclick = () => { month = new Date(month.getFullYear(), month.getMonth()-1, 1); renderCal(); };
+$('mnext').onclick = () => { month = new Date(month.getFullYear(), month.getMonth()+1, 1); renderCal(); };
+
+function renderDay(){
+  const k = ymd(sel), now = new Date();
+  $('dlabel').textContent = longDate(sel)[0].toUpperCase()+longDate(sel).slice(1);
+  const list = db.res.filter(r=>r.date===k);
+  $('dtotal').textContent = list.length ? money(sum(list)) : '';
+  // show the configured hours plus any reservation outside them
+  const hours = new Set();
+  for(let h=db.cfg.open; h<db.cfg.close; h++) hours.add(h);
+  list.forEach(r=>hours.add(r.hour));
+  let html = '';
+  [...hours].sort((a,b)=>a-b).forEach(h=>{
+    const r = at(k,h);
+    const past = new Date(sel.getFullYear(), sel.getMonth(), sel.getDate(), h+1) < now;
+    if(r) html += `<button class="slot busy" data-id="${r.id}"><span class="h">${hr(h)}<small>a ${hr(h+1)}</small></span><span class="w">${esc(r.name)}${r.tel?'<small>'+esc(r.tel)+'</small>':''}</span><span class="tag">${money(r.price)}</span></button>`;
+    else html += `<button class="slot${past?' past':''}" data-h="${h}"><span class="h">${hr(h)}<small>a ${hr(h+1)}</small></span><span class="w">Libre</span><span class="tag">＋</span></button>`;
+  });
+  $('slots').innerHTML = html;
+}
+$('slots').onclick = e => {
+  const b = e.target.closest('.slot'); if(!b) return;
+  if(b.dataset.id) openSee(b.dataset.id); else openNew(+b.dataset.h);
+};
+
+// ---------- nueva reserva ----------
+let newHour = 0;
+function freeRun(k, h){ // how many consecutive free hours from h within opening hours
+  let n=0; while(h+n<db.cfg.close && !at(k,h+n) && n<12) n++; return Math.max(n,1);
+}
+function openNew(h){
+  newHour = h;
+  const k = ymd(sel), max = freeRun(k,h);
+  $('n-when').textContent = longDate(sel)+' · desde '+hr(h);
+  $('n-name').value=''; $('n-tel').value=''; $('n-err').textContent='';
+  $('n-price').value = db.cfg.price;
+  $('n-hrs').innerHTML = Array.from({length:max},(_,i)=>`<option value="${i+1}">${i+1} hora${i?'s':''} (hasta ${hr(h+i+1)})</option>`).join('');
+  open('m-new'); setTimeout(()=>$('n-name').focus(),150);
+}
+$('n-ok').onclick = () => {
+  const name = $('n-name').value.trim(), tel = $('n-tel').value.trim();
+  const n = +$('n-hrs').value, price = Number($('n-price').value);
+  if(!name) return $('n-err').textContent = 'Escribe el nombre de quien reserva.';
+  if(!(price>=0) || $('n-price').value==='') return $('n-err').textContent = 'Escribe un precio válido.';
+  const k = ymd(sel);
+  for(let i=0;i<n;i++) if(at(k,newHour+i)) return $('n-err').textContent = 'La hora '+span(newHour+i)+' ya está reservada.';
+  const g = Date.now().toString(36);
+  for(let i=0;i<n;i++) db.res.push({id:g+'-'+i, group:g, date:k, hour:newHour+i, name, tel, price, created:new Date().toISOString()});
+  save(); close(); renderCal(); toast('Reserva guardada');
+};
+
+// ---------- ver / eliminar ----------
+let seeId = null;
+function openSee(id){
+  const r = db.res.find(x=>x.id===id); if(!r) return;
+  seeId = id;
+  $('e-name').textContent = r.name;
+  $('e-info').innerHTML = esc(longDate(parse(r.date)))+'<br>'+span(r.hour)+' · '+money(r.price)+(r.tel?'<br>Tel: '+esc(r.tel):'');
+  $('e-del').textContent = 'Eliminar esta reserva';
+  $('e-del').dataset.armed='';
+  open('m-see');
+}
+$('e-del').onclick = () => {
+  const b=$('e-del');
+  if(!b.dataset.armed){ b.dataset.armed='1'; b.textContent='Toca otra vez para confirmar'; return; }
+  db.res = db.res.filter(x=>x.id!==seeId); save(); close(); renderCal(); toast('Reserva eliminada');
+};
+
+// ---------- modales ----------
+function open(id){ $(id).classList.add('open'); }
+function close(){ document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open')); }
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
+document.querySelectorAll('.modal').forEach(m=>m.onclick=e=>{ if(e.target===m) close(); });
+
+// ---------- reporte ----------
+let per = 'd', ref = today;
+function range(){
+  if(per==='d') return [ref, ref, longDate(ref)];
+  if(per==='w'){ const a=mondayOf(ref), b=addDays(a,6); return [a,b,'Semana del '+shortDate(a)+' al '+shortDate(b)+' '+b.getFullYear()]; }
+  const a=new Date(ref.getFullYear(),ref.getMonth(),1), b=new Date(ref.getFullYear(),ref.getMonth()+1,0);
+  return [a,b,MESES[a.getMonth()][0].toUpperCase()+MESES[a.getMonth()].slice(1)+' '+a.getFullYear()];
+}
+function breakdown(a,b,list){
+  // per day for week/month, per hour for a single day
+  const rows=[];
+  if(per==='d'){ list.forEach(r=>rows.push([hr(r.hour), Number(r.price)])); return rows; }
+  for(let d=a; d<=b; d=addDays(d,1)){
+    const k=ymd(d), v=sum(list.filter(r=>r.date===k));
+    if(per==='w' || v>0) rows.push([(per==='w'?DIAS[d.getDay()].slice(0,3)+' ':'')+d.getDate(), v]);
+  }
+  return rows;
+}
+function renderRep(){
+  const [a,b,label] = range(), list = between(a,b), total = sum(list);
+  $('rlabel').textContent = label[0].toUpperCase()+label.slice(1);
+  $('rtotal').textContent = money(total);
+  $('rhours').textContent = list.length;
+  $('rclients').textContent = new Set(list.map(r=>r.name.trim().toLowerCase())).size;
+  const rows = breakdown(a,b,list), max = Math.max(1,...rows.map(r=>r[1]));
+  $('rbtitle').textContent = per==='d' ? 'Por hora' : 'Por día';
+  $('rbars').innerHTML = rows.length ? rows.map(([l,v])=>`<div class="bar"><span>${l}</span><span class="t"><i style="width:${v/max*100}%"></i></span><span class="v">${money(v)}</span></div>`).join('') : '<p class="muted">Sin ingresos en este período.</p>';
+  $('rlist').innerHTML = list.length ? list.map(r=>`<div class="it"><span>${per==='d'?'':shortDate(parse(r.date))+' · '}${hr(r.hour)}<br><b>${esc(r.name)}</b></span><span>${money(r.price)}</span></div>`).join('') : '<p class="muted">No hay reservas.</p>';
+}
+$('seg').onclick = e => { const b=e.target.closest('button'); if(!b) return; per=b.dataset.p; document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b)); renderRep(); };
+function shift(n){
+  if(per==='d') ref=addDays(ref,n); else if(per==='w') ref=addDays(ref,7*n); else ref=new Date(ref.getFullYear(),ref.getMonth()+n,1);
+  renderRep();
+}
+$('rprev').onclick=()=>shift(-1); $('rnext').onclick=()=>shift(1);
+
+// ---------- PDF ----------
+function pdfDoc(title, period, list, showDate){
+  const total = sum(list);
+  const byDay = {};
+  list.forEach(r=>{ byDay[r.date]=(byDay[r.date]||0)+Number(r.price); });
+  const rows = list.map(r=>`<tr><td>${esc(longDate(parse(r.date)))}</td><td>${span(r.hour)}</td><td>${esc(r.name)}</td><td>${esc(r.tel||'')}</td><td class="n">${money(r.price)}</td></tr>`).join('');
+  const days = Object.keys(byDay).sort().map(k=>`<tr><td>${esc(longDate(parse(k)))}</td><td class="n">${money(byDay[k])}</td></tr>`).join('');
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+    body{font:12px/1.4 Arial,sans-serif;color:#111;margin:28px}
+    h1{font-size:20px;margin:0;color:#0f6b3e} h2{font-size:14px;margin:22px 0 6px}
+    .sub{color:#555;margin:2px 0 14px} .sum{display:flex;gap:24px;border:1px solid #ccc;border-radius:8px;padding:10px 14px}
+    .sum b{display:block;font-size:18px} table{width:100%;border-collapse:collapse}
+    th,td{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left;vertical-align:top} th{background:#eef5f0}
+    .n{text-align:right;white-space:nowrap} tfoot td{font-weight:bold;border-top:2px solid #333}
+    .foot{margin-top:20px;color:#777;font-size:10px}
+  </style></head><body>
+  <h1>${esc(db.cfg.name||'Reservas Cancha')}</h1>
+  <div class="sub">${esc(title)} · ${esc(period)}</div>
+  <div class="sum"><div>Ingresos<b>${money(total)}</b></div><div>Horas reservadas<b>${list.length}</b></div><div>Clientes distintos<b>${new Set(list.map(r=>r.name.trim().toLowerCase())).size}</b></div></div>
+  ${Object.keys(byDay).length>1?`<h2>Ingresos por día</h2><table><thead><tr><th>Día</th><th class="n">Total</th></tr></thead><tbody>${days}</tbody><tfoot><tr><td>Total</td><td class="n">${money(total)}</td></tr></tfoot></table>`:''}
+  <h2>Reservas</h2>
+  ${list.length?`<table><thead><tr><th>Fecha</th><th>Hora</th><th>Reservó</th><th>Teléfono</th><th class="n">Precio</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="4">Total</td><td class="n">${money(total)}</td></tr></tfoot></table>`:'<p>No hay reservas en este período.</p>'}
+  <div class="foot">Generado el ${esc(longDate(new Date()))} a las ${new Date().toLocaleTimeString('es-HN',{hour:'numeric',minute:'2-digit'})}</div>
+  </body></html>`;
+}
+function exportPdf(file, html){
+  if(window.Android && Android.pdf){ Android.pdf(file, html); return; }
+  const f=document.createElement('iframe'); f.style.display='none'; document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+  setTimeout(()=>{ f.contentWindow.print(); setTimeout(()=>f.remove(),1000); },300);
+}
+$('pdfday').onclick = () => exportPdf('Reservas '+ymd(sel), pdfDoc('Reservas del día', longDate(sel), between(sel,sel)));
+$('pdfrep').onclick = () => {
+  const [a,b,label]=range(), name={d:'Reporte diario',w:'Reporte semanal',m:'Reporte mensual'}[per];
+  exportPdf(name+' '+ymd(a), pdfDoc(name, label, between(a,b)));
+};
+$('pdfall').onclick = () => {
+  const list=[...db.res].sort((x,y)=> x.date<y.date?-1:x.date>y.date?1:x.hour-y.hour);
+  const period = list.length ? longDate(parse(list[0].date))+' al '+longDate(parse(list[list.length-1].date)) : 'Sin reservas';
+  exportPdf('Todas las reservas', pdfDoc('Todas las reservas', period, list));
+};
+
+// ---------- ajustes ----------
+function renderSet(){
+  const opts = Array.from({length:25},(_,h)=>`<option value="${h}">${h===24?'12:00 AM (medianoche)':hr(h)}</option>`).join('');
+  $('s-open').innerHTML=opts; $('s-close').innerHTML=opts;
+  $('s-name').value=db.cfg.name; $('s-price').value=db.cfg.price;
+  $('s-open').value=db.cfg.open; $('s-close').value=db.cfg.close; $('s-err').textContent='';
+  $('s-count').textContent = db.res.length+' horas reservadas en total · '+money(sum(db.res));
+}
+$('s-save').onclick = () => {
+  const o=+$('s-open').value, c=+$('s-close').value, p=Number($('s-price').value);
+  if(c<=o) return $('s-err').textContent='La hora de cierre debe ser después de la de apertura.';
+  if(!(p>=0) || $('s-price').value==='') return $('s-err').textContent='Escribe un precio válido.';
+  db.cfg={name:$('s-name').value.trim()||'Reservas Cancha', price:p, open:o, close:c};
+  save(); header(); renderSet(); toast('Ajustes guardados');
+};
+
+// ---------- tabs ----------
+document.querySelector('.tabs').onclick = e => {
+  const b=e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['cal','rep','set'].forEach(v=>$('v-'+v).hidden = v!==b.dataset.v);
+  if(b.dataset.v==='cal') renderCal(); if(b.dataset.v==='rep') renderRep(); if(b.dataset.v==='set') renderSet();
+  scrollTo(0,0);
+};
+
+header(); renderCal();
 </script>
 </body>
 </html>

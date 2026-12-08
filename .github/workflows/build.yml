@@ -1,7 +1,7 @@
 name: Build APK
 on:
   push:
-    branches: ['**']
+    branches: ['app-cancha']
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,7 +25,7 @@ jobs:
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/ruta.p12"
           else
-            keytool -genkeypair -keystore "$RUNNER_TEMP/ruta.p12" -storetype PKCS12 -storepass temporal123 -alias ruta -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Racha de lectura"
+            keytool -genkeypair -keystore "$RUNNER_TEMP/ruta.p12" -storetype PKCS12 -storepass temporal123 -alias ruta -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Reservas Cancha"
             echo "KEYSTORE_PASSWORD=temporal123" >> "$GITHUB_ENV"
           fi
       - name: Build release APK
@@ -35,16 +35,16 @@ jobs:
         run: gradle :app:assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: RachaLectura
+          name: ReservasCancha
           path: app/build/outputs/apk/release/*.apk
       - name: Save APK to the builds branch
         run: |
-          mkdir -p /tmp/out && cp app/build/outputs/apk/release/*.apk /tmp/out/RachaLectura.apk
+          mkdir -p /tmp/out && cp app/build/outputs/apk/release/*.apk /tmp/out/ReservasCancha.apk
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git checkout --orphan builds
+          git checkout --orphan builds-cancha
           git rm -rf -q .
-          cp /tmp/out/RachaLectura.apk .
-          git add RachaLectura.apk
+          cp /tmp/out/ReservasCancha.apk .
+          git add ReservasCancha.apk
           git commit -q -m "APK ${GITHUB_SHA::7}"
-          git push -f origin builds
+          git push -f origin builds-cancha
